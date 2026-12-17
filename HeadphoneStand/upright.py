@@ -33,7 +33,7 @@ def vertical():
 
     return post
 
-def hanger():
+def collar():
     body = cube([common.collar_w,
                  common.collar_t,
                  common.collar_h], center=True)
@@ -61,18 +61,18 @@ def hanger():
     return body
 
 def assembly(hollowed=False):
-    hanger_offset_comp_h = common.upright_w/2+common.collar_t/2
-    hanger_offset_comp_v = common.upright_h/2-common.collar_h/2-common.tongue_t
+    collar_offset_comp_h = common.upright_w/2+common.collar_t/2
+    collar_offset_comp_v = common.upright_h/2-common.tongue_t-common.collar_h/2
 
-    hanger_rotate_front = [0,0,0]
-    hanger_offset_front = [0, hanger_offset_comp_h, hanger_offset_comp_v]
+    collar_rotate_front = [0,0,0]
+    collar_offset_front = [0, collar_offset_comp_h, collar_offset_comp_v]
 
-    hanger_rotate_back = [0,0,180]
-    hanger_offset_back = [0, -hanger_offset_comp_h, hanger_offset_comp_v]
+    collar_rotate_back = [0,0,180]
+    collar_offset_back = [0, -collar_offset_comp_h, collar_offset_comp_v]
 
     body = union(vertical(),
-                 hanger().rotate(hanger_rotate_front).translate(hanger_offset_front),
-                 hanger().rotate(hanger_rotate_back).translate(hanger_offset_back))
+                 collar().rotate(collar_rotate_front).translate(collar_offset_front),
+                 collar().rotate(collar_rotate_back).translate(collar_offset_back))
 
     if hollowed:
         diameter = common.upright_w-common.fillet_r-8

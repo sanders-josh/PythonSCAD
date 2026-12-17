@@ -11,6 +11,11 @@ peg_h = 35
 # headphone hanger
 tongue_t = 10
 tongue_w = 25
+arch_di = 120
+arch_h = 35
+arch_d = 75
+arch_t = tongue_t
+arch_perch_h = 5
 
 # base that supports uprights consisting of an outer
 # ringer, center post, and supports connecting the two
@@ -31,4 +36,3 @@ collar_support_d = 35
 # cap to cover topmost post
 cap_t = upright_w-peg_w
 cap_h = peg_h + 8
-
