@@ -23,13 +23,27 @@ def eyes():
     v_offset = common.head_d*0.15
     h_offset = common.head_d*0.2
     
-    body = sphere(d=common.eye_d, fn=common.fn).front(common.head_d/2-common.head_d*0.05)
+    body = sphere(d=common.eye_d, fn=common.fn).front(common.head_d/2-common.head_d*0.05).up(v_offset)
 
-    return union(body.up(v_offset).left(h_offset),
-                 body.up(v_offset).right(h_offset))
+    return union(body.left(h_offset),
+                 body.right(h_offset))
+
+def mouth():
+    v_offset = common.head_d*0.18
+    h_offset = common.head_d*0.1
+
+    body = sphere(d=common.mouth_d, fn=common.fn).front(common.head_d/2*0.94).down(v_offset)
+
+    return union(body,
+                 body.left(h_offset).up(v_offset*0.08),
+                 body.left(h_offset*2).up(v_offset*0.25).back(common.head_d*0.02),
+                 body.right(h_offset).up(v_offset*0.08),
+                 body.right(h_offset*2).up(v_offset*0.25).back(common.head_d*0.02))
+
     
 
 def assembly():
     return union(head(),
                  nose(),
-                 eyes()).up(common.head_d/2)
+                 eyes(),
+                 mouth()).up(common.head_d/2)

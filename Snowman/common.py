@@ -24,7 +24,7 @@ eye_d = 5
 nose_d = 12
 nose_l = 32
 nose_tip_d = 2
-mouth_coal_d = 5
+mouth_d = 2
 
 # Torso
 torso_d = 58
