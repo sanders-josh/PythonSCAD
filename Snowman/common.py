@@ -4,7 +4,7 @@ Variables used for setting relative sizes of components.
 Final size can be set by passing `height` into assembly.py
 """
 
-fn = 250
+fn = 50
 
 # Hat
 hat_h = 42
