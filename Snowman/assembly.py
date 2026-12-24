@@ -1,5 +1,6 @@
 
-from pythonscad import (union)
+from pythonscad import (scale,
+                        union)
 
 import Snowman.common as common
 from Snowman import (body,
@@ -14,4 +15,4 @@ def build(expand:float=0):
     headed_body = union(body.assembly(),
                         hatted_head.up(common.base_d*0.85+common.torso_d*0.85))
 
-    return headed_body
+    return scale(headed_body, 0.5)
