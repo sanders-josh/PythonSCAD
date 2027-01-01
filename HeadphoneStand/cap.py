@@ -4,7 +4,7 @@ Cap that covers the post on the topmost upgright.
 
 from pythonscad import cube, difference
 
-from libraries.geometries import rounded_cube
+from Libraries.geometries import rounded_cube
 import HeadphoneStand.common as common
 
 def assembly():
