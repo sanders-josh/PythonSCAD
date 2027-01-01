@@ -26,4 +26,4 @@ chute_l = 22
 chute_w = 22
 chute_angle = 20
 
-chute_offset = 10
+chute_offset = 2
