@@ -5,9 +5,17 @@ from pythonscad import (linear_extrude,
 
 def rounded_cube(w, h, r, fn):
     """
-    Create a cube of `width`x`height` with corners filleted at `radius` with count `fn` edges.
+    Create a cube of `width`x`height` with verticle
+    corners filleted at `radius` with count `fn` edges.
     """
-    base_2d = square([w - 2*r, w - 2*r], center=True).offset(r=r, fn=fn)
+    return rounded_rect_prism(w, w, h, r, fn)
+
+def rounded_rect_prism(l, w, h, r, fn):
+    """
+    Create a rectangular prism of `length`x`width`x`height`
+    with vertical corners filleted at `radius` with count `fn` edges.
+    """
+    base_2d = square([l - 2*r, w - 2*r], center=True).offset(r=r, fn=fn)
     body = linear_extrude(base_2d, height=h, center=True)
 
     return body
