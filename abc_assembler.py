@@ -7,7 +7,7 @@ from pathlib import Path
 import argparse
 import sys
 
-from libraries import slicer_utilities, stl_utilites
+from Libraries import slicer_utilities, stl_utilites
 
 class Assembler(ABC):
 

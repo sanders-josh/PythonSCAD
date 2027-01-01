@@ -8,7 +8,7 @@ from pythonscad import (cube,
                         union)
 
 import HeadphoneStand.common as common
-from libraries.geometries import rounded_cube, wedge
+from Libraries.geometries import rounded_cube, wedge
 
 def vertical():
     post = rounded_cube(common.upright_w,

@@ -9,7 +9,7 @@ from pythonscad import (cube,
                         union)
 
 import HeadphoneStand.common as common
-from libraries.geometries import wedge
+from Libraries.geometries import wedge
 
 def arch():
     # create tube as base shape

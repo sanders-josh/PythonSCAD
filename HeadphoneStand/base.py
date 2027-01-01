@@ -8,7 +8,7 @@ from pythonscad import (circle,
                         union)
 
 import HeadphoneStand.common as common
-from libraries.geometries import rounded_cube
+from Libraries.geometries import rounded_cube
 
 def body():
     """
