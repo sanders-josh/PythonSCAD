@@ -19,7 +19,7 @@ fn = 150
 
 lip_od = 55
 lip_t = 3
-lip_h = 10
+lip_h = 4
 
 chute_dist = 30
 chute_l = 15

@@ -14,12 +14,12 @@ if TYPE_CHECKING:
     from pythonscad import PyOpenSCAD
 
 def base():
-    return cylinder(h=common.lip_h+2, d=common.lip_od+4, fn=common.fn)
+    return cylinder(h=common.lip_h+2, d=common.lip_od, fn=common.fn)
 
 
 def cup_lip():
     # model lip to create a cutout in the cute base
-    return difference(cylinder(h=common.lip_h, d=common.lip_od, fn=common.fn),
+    return difference(cylinder(h=common.lip_h, d=common.lip_od+4, fn=common.fn),
                       cylinder(h=common.lip_h+2, d=common.lip_od-common.lip_t*2, fn=common.fn))
 
 
