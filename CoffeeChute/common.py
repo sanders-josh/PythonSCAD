@@ -17,13 +17,13 @@ Shared definitions for Coffee Chute. Dimensions in mm. Angles in degrees.
 
 fn = 150
 
-lip_od = 55
-lip_t = 3
-lip_h = 4
+lip_od = 57.5
+lip_t = 2
+lip_h = 5.4
 
-chute_dist = 30
-chute_l = 15
-chute_w = 20
+chute_dist = 32.5
+chute_l = 22
+chute_w = 22
 chute_angle = 20
 
 chute_offset = 10
