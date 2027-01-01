@@ -1,10 +1,10 @@
 
 from typing import TYPE_CHECKING
 
-from pythonscad import (cylinder,
+from pythonscad import (cube,
+                        cylinder,
                         difference,
-                        hull,
-                        union)
+                        hull)
 
 from libraries.geometries import rounded_rect_prism
 
@@ -29,24 +29,26 @@ def cup_opening():
     return opening
 
 
-def entrance():
+def entrance(translate=True):
     body = rounded_rect_prism(l=common.chute_l+common.lip_t,
                               w=common.chute_w+common.lip_t,
                               h=10,
                               r=5, fn=common.fn)
 
-    body = entrance_translate(body)
+    if translate:
+        body = entrance_translate(body)
 
     return body
 
 
-def entrance_opening():
+def entrance_opening(translate=True):
     opening = rounded_rect_prism(l=common.chute_l,
                                  w=common.chute_w,
                                  h=12,
                                  r=5, fn=common.fn)
 
-    opening = entrance_translate(opening)
+    if translate:
+        opening = entrance_translate(opening)
 
     return opening
 
@@ -60,19 +62,30 @@ def main_body():
                 entrance())
 
 
+def entrance_overhang():
+    body = entrance(translate=False).difference(entrance_opening(translate=False))
+
+    extension = body.up(1.2)
+    body = extension.difference(body)
+
+    body = body.rotx(common.chute_angle)
+
+    # remove back face
+    removal = cube([common.chute_l+5, common.chute_w, 15], center=True).rotx(-45).front(common.chute_w-5).up(8)
+
+    return body.difference(removal).up(common.chute_dist).front(common.chute_offset)
+
+
 def assembly():
     body = main_body()
-
-    # opening into cup and cutout for lip
-    # body = body.difference(cup_opening())
-
-    # opening from grinder chute
-    # body = body.difference(entrance_opening())
 
     funnel = hull(cup_opening(),
                   entrance_opening())
 
+    body = body.union(entrance_overhang())
+
     body = body.difference(funnel,
                            cup_lip())
+
 
     return body

@@ -22,8 +22,8 @@ lip_t = 3
 lip_h = 10
 
 chute_dist = 30
-chute_w = 15
-chute_l = 20
+chute_l = 15
+chute_w = 20
 chute_angle = 20
 
 chute_offset = 10
